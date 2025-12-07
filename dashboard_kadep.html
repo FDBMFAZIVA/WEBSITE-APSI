@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartTU - Dashboard Kadep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script>
+    if(!localStorage.getItem('loggedUser')) window.location.href='login.html';
+    else {
+      const u = JSON.parse(localStorage.getItem('loggedUser'));
+      if(u.role !== 'kadep') {
+        if(u.role === 'mahasiswa') window.location.href='index.html';
+        if(u.role === 'tu') window.location.href='dashboard_tu.html';
+        if(u.role === 'kasubag') window.location.href='dashboard_kasubag.html';
+      }
+    }
+  </script>
+
+  <header class="topbar">
+    <h1>Dashboard — Kadep</h1>
+    <div>
+      <span id="userInfoKadep"></span>
+      <button id="logoutBtnKadep" class="btn btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Pengajuan yang sudah melewati Kasubag</h2>
+    <div id="kadepList"></div>
+    <div style="margin-top:12px">
+      <button id="refreshKadep" class="btn btn-ghost">Refresh</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

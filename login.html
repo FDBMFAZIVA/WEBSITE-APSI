@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartTU - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="center-box">
+    <h2>SmartTU Portal — Login</h2>
+    <label>NIM / NIP
+      <input id="username" type="text" placeholder="contoh: 202210001 atau tu123" />
+    </label>
+    <label>Password
+      <input id="password" type="password" placeholder="password" />
+    </label>
+
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button id="btnLogin" class="btn">Login</button>
+      <button id="btnClear" class="btn btn-ghost">Clear</button>
+    </div>
+    <p id="error" class="error-text"></p>
+
+    <div style="margin-top:12px;font-size:13px;color:#4b5563">
+      <strong>Test users:</strong>
+      <ul>
+        <li>Mahasiswa: <code>202210001 / mahasiswa</code></li>
+        <li>Staff TU: <code>tu123 / stafftu</code></li>
+        <li>Kasubag: <code>kasubag1 / kasubag</code></li>
+        <li>Kadep: <code>kadep01 / kadep</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

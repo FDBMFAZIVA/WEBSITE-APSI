@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartTU - Mahasiswa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- auth check + role guard -->
+  <script>
+    // simple auth-check moved to script.js but double-check redirect here too
+    if(!localStorage.getItem('loggedUser')) window.location.href = 'login.html';
+    else {
+      try {
+        const u = JSON.parse(localStorage.getItem('loggedUser'));
+        if(u.role !== 'mahasiswa') {
+          // redirect other roles to their dashboards
+          if(u.role === 'tu') window.location.href = 'dashboard_tu.html';
+          if(u.role === 'kasubag') window.location.href = 'dashboard_kasubag.html';
+          if(u.role === 'kadep') window.location.href = 'dashboard_kadep.html';
+        }
+      } catch(e){ localStorage.removeItem('loggedUser'); window.location.href = 'login.html'; }
+    }
+  </script>
+
+  <header class="topbar">
+    <h1>SmartTU Portal — Mahasiswa</h1>
+    <div>
+      <span id="userInfo"></span>
+      <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button data-tab="delegation" class="active">Pengajuan Dana Delegasi</button>
+      <button data-tab="konversi">Pengajuan Konversi SKS</button>
+      <button data-tab="riwayat">Riwayat Pengajuan</button>
+    </nav>
+
+    <section id="delegation" class="panel">
+      <h2>Form Pengajuan Dana Delegasi</h2>
+      <form id="delegationForm" class="form-grid">
+        <label>Bidang Kegiatan<input name="bidang_kegiatan" required></label>
+        <label>Bentuk Kegiatan<input name="bentuk_kegiatan" required></label>
+        <label>Dosen Pembimbing<input name="dosen"></label>
+        <label>Tempat<input name="tempat"></label>
+        <label>Tanggal (dd-mm-yyyy)<input name="tanggal" placeholder="01-01-2026"></label>
+        <label>Jumlah Dana (Rp)<input name="dana" type="number" min="0" step="1000"></label>
+        <label>Nomor Rekening<input name="nomor_rekening"></label>
+        <label>Upload Proposal (simulasi)<input name="proposal" type="file"></label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Kirim Pengajuan</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="konversi" class="panel hidden">
+      <h2>Form Pengajuan Konversi SKS</h2>
+      <form id="konversiForm" class="form-grid">
+        <label>Tingkat Lomba<input name="tingkat_lomba" required></label>
+        <label>Nama Prestasi<input name="prestasi" required></label>
+        <label>Upload Bukti (simulasi)<input name="bukti" type="file"></label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Kirim Klaim</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="riwayat" class="panel hidden">
+      <h2>Riwayat Pengajuan</h2>
+      <div id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Prototype SmartTU — local demo (no backend). Data tersimpan pada browser (LocalStorage).
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
